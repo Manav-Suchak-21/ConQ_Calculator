@@ -1,0 +1,84 @@
+﻿<Window x:Class="GamaConn_Calculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GamaConn_Calculator"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="535" Width="308" AllowsTransparency="True" Background="Transparent" WindowStyle="None" ResizeMode="NoResize" WindowState="Normal" WindowStartupLocation="CenterScreen" TextInput="Window_TextInput" KeyDown="Window_KeyDown">
+    <Border Name="Window_Back" Background="White" BorderBrush="Black" BorderThickness="4" CornerRadius="25">
+        <Grid>
+            <Border VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,52" Width="300" Height="40" Background="White">
+                <ScrollViewer Name="Ques_ScrollViewer" PanningMode="HorizontalOnly" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="Ques_ScrollViewer_PreviewMouseWheel">
+                    <TextBlock Name="Ques" Foreground="Black" FontFamily="Segoe UI" FontSize="21" FontWeight="SemiBold" Text="" Padding="5,6,5,0" Background="Transparent" VerticalAlignment="Center" Width="300" TextAlignment="Right"/>
+                </ScrollViewer>
+            </Border>
+            <Border VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,92" Width="300" Height="52" Background="White" BorderBrush="Black" BorderThickness="0,3,0,0">
+                <ScrollViewer Name="Text_ScrollViewer" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled" PreviewMouseWheel="Text_ScrollViewer_PreviewMouseWheel">
+                    <TextBlock Name="Text" Foreground="Black" FontFamily="Segoe UI" FontSize="29" FontWeight="SemiBold" Text="0" Padding="3,3,6,5" Background="Transparent" VerticalAlignment="Center" TextAlignment="Right"/>
+                </ScrollViewer>
+            </Border>
+            <Grid>
+                <Border HorizontalAlignment="Stretch" VerticalAlignment="Bottom" Height="383" CornerRadius="0,0,24,24" Background="DeepSkyBlue" BorderBrush="Black" BorderThickness="0,3,0,0">
+
+                    <Grid>
+                        <local:Calc_Button x:Name="_Add" Button_Text="+" Height="60" Width="60" Font_Size="35" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12" Button_Padding="0,0,1,14" ButtonClick="_Add_Click"/>
+
+                        <local:Calc_Button x:Name="_Mod" Button_Text="%" Height="60" Width="60" Font_Size="24" Weight="ExtraBold" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="84,12" Button_Padding="1,0,0,2" ButtonClick="_Mod_Click"/>
+
+                        <local:Calc_Button x:Name="_Clear" Button_Text="AC" Font_Size="22" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,84,0" Button_Padding="0,0,0,2" ButtonClick="_Clear_Click"/>
+
+                        <local:Calc_Button x:Name="_Back" Button_Text="←" Font="Segoe UI Emoji" Font_Size="28" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12" Button_Padding="1,0,0,6" ButtonClick="_Back_Click"/>
+
+                        <local:Calc_Button x:Name="_Sub" Button_Text="➖" Font="Segoe UI Emoji" Font_Size="18" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,86" Button_Padding="0,0,0,2" ButtonClick="_Sub_Click"/>
+
+                        <local:Calc_Button x:Name="_1" Button_Text="1" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="84,86" ButtonClick="_1_Click"/>
+
+                        <local:Calc_Button x:Name="_2" Button_Text="2" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="84,86" ButtonClick="_2_Click"/>
+
+                        <local:Calc_Button x:Name="_3" Button_Text="3" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="12,86" ButtonClick="_3_Click"/>
+
+                        <local:Calc_Button x:Name="_Mul" Button_Text="×" Font_Size="34" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="12,160,0,0" Button_Padding="0,0,1,8" ButtonClick="_Mul_Click"/>
+
+                        <local:Calc_Button x:Name="_4" Button_Text="4" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="84,160,0,0" ButtonClick="_4_Click"/>
+
+                        <local:Calc_Button x:Name="_5" Button_Text="5" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,160,84,0" ButtonClick="_5_Click"/>
+
+                        <local:Calc_Button x:Name="_6" Button_Text="6" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,160,12,0" ButtonClick="_6_Click"/>
+
+
+                        <local:Calc_Button x:Name="_Div" Button_Text="➗" Font="Segoe UI Symbol" Font_Size="20" Weight="SemiBold" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12,86" ButtonClick="_Div_Click"/>
+
+                        <local:Calc_Button x:Name="_7" Button_Text="7" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="84,86" ButtonClick="_7_Click"/>
+
+                        <local:Calc_Button x:Name="_8" Button_Text="8" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="84,86" ButtonClick="_8_Click"/>
+
+                        <local:Calc_Button x:Name="_9" Button_Text="9" Font="Segoe UI" Font_Size="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12,86" ButtonClick="_9_Click"/>
+
+                        <local:Calc_Button x:Name="_Sign" Button_Text="±" Height="60" Width="60" Font_Size="28" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="12" Button_Padding="0,0,0,5" ButtonClick="_Sign_Click"/>
+
+                        <local:Calc_Button x:Name="_Dot" Button_Text="." Height="60" Width="60" Font_Size="24" Weight="Bold" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="84,12" Button_Padding="0,0,0,3" ButtonClick="_Dot_Click"/>
+
+                        <local:Calc_Button x:Name="_0" Button_Text="0" Font_Size="24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="84,12" ButtonClick="_0_Click"/>
+
+                        <local:Calc_Button x:Name="_Eq" Button_Text="=" Font="Segoe UI" Font_Size="30" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="12" Button_Padding="0,0,0,6" ButtonClick="_Eq_Click"/>
+
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <Grid HorizontalAlignment="Stretch" VerticalAlignment="Top" Height="30" Margin="85,-1" MouseLeftButtonDown="Grid_MouseLeftButtonDown">
+                <Border Background="Black" CornerRadius="0,0,7,7">
+                    <Label Content="ConQ" Foreground="White" FontFamily="Segoe UI" FontSize="14" Margin="12,4,52,5" HorizontalContentAlignment="Center" Padding="0"/>
+                </Border>
+                <Border Name="Close_Button_Back" HorizontalAlignment="Right" Height="15" Width="15" Margin="0,0,8,1" Background="White" CornerRadius="3">
+                    <Button Name="Close_Button" Style="{StaticResource BaseButton}" Content="X" Foreground="Black" FontFamily="Segoe UI" FontSize="10" FontWeight="Bold" Padding="0,0,0,1" Click="Close_Button_Click"></Button>
+                </Border>
+
+                <Border Name="Minimize_Button_Back" HorizontalAlignment="Right" Height="15" Width="15" Margin="0,0,30,1" Background="Black" CornerRadius="3" BorderBrush="White" BorderThickness="1">
+                    <Button Name="Minimize_Button" Style="{StaticResource BaseButton}" Content="➖" Foreground="White" FontFamily="Segoe UI" FontSize="7" FontWeight="Bold" Padding="0,0,0,0.5" Click="Minimize_Button_Click"></Button>
+                </Border>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
